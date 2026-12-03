@@ -1,3 +1,8 @@
 fn main() {
-    println!("Hello, world!");
+    title();
+}
+
+fn title() {
+    println!("-- Cabinet Costing --");
+    println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
