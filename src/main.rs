@@ -10,6 +10,18 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
+fn calculate_cabinet_area(cabinet_dimensions: (usize, usize, usize)) -> f64 {
+    let (height, width, depth) = cabinet_dimensions;
+
+    let gable: f64 = height as f64 * depth as f64;
+    let top_and_bottom: f64 = width as f64 * depth as f64;
+    let back: f64 = height as f64 * width as f64;
+
+    let area: f64 = gable + gable + top_and_bottom + back;
+
+    area
+}
+
 fn get_cabinet_spec() -> (usize, usize, usize) {
     let height: usize = get_whole_number_with_question("Cabinet Height:");
     let width: usize = get_whole_number_with_question("Cabinet Width:");
