@@ -2,11 +2,20 @@ use std::io;
 
 fn main() {
     title();
+    let cabinet_dimensions: (usize, usize, usize) = get_cabinet_spec();
 }
 
 fn title() {
     println!("-- Cabinet Costing --");
     println!("Fill in the details the program asks for an receive a cabinet cost.");
+}
+
+fn get_cabinet_spec() -> (usize, usize, usize) {
+    let height: usize = get_whole_number_with_question("Cabinet Height:");
+    let width: usize = get_whole_number_with_question("Cabinet Width:");
+    let depth: usize = get_whole_number_with_question("Cabinet Depth:");
+
+    (height, width, depth)
 }
 
 fn get_whole_number_with_question(question: &str) -> usize {
