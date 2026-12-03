@@ -5,10 +5,8 @@ fn main() {
     title();
     // Get the cabinet's dimensions
     let cabinet_dimensions: (usize, usize, usize) = get_cabinet_spec();
-    // Calculate the area of the specified cabinet
-    let area: f64 = calculate_cabinet_area(cabinet_dimensions);
-    // Calculate the door area
-    let door_area: f64 = calculate_door_area(cabinet_dimensions);
+    // Calculate the area of the specified cabinet and door/s
+    let total_area: f64 = calculate_total_area(cabinet_dimensions);
 }
 
 fn title() {
@@ -16,12 +14,17 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
+fn calculate_total_area(cabinet_dimensions: (usize, usize, usize)) -> f64 {
+    let area: f64 = calculate_cabinet_area(cabinet_dimensions);
+    let door_area: f64 = calculate_door_area(cabinet_dimensions);
+    let total_area: f64 = area + door_area;
+    total_area
+}
+
 fn calculate_door_area(cabinet_dimensions: (usize, usize, usize)) -> f64 {
     let (height, width, depth) = cabinet_dimensions;
     let door_quantity: usize = get_whole_number_with_question("How many doors? (0, 1 or 2)", 0, 2, "Please enter a number from 0 to 2");
-    if door_quantity == 0 {
-        0.0
-    } else if door_quantity == 1 {
+    if door_quantity == 1 {
         let door_height: usize = height - 5;
         let door_width: usize = width - 4;
         let door_area: f64 = panel_area(door_width, door_height);
@@ -32,7 +35,7 @@ fn calculate_door_area(cabinet_dimensions: (usize, usize, usize)) -> f64 {
         let door_area: f64 = panel_area(door_width, door_height);
         door_area
     } else {
-        println!("Please enter 0, 1 or 2");
+        0.0
     }
 }
 
