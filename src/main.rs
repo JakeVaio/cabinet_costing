@@ -1,8 +1,12 @@
 use std::io;
 
 fn main() {
+    // Greet the user
     title();
+    // Get the cabinet's dimensions
     let cabinet_dimensions: (usize, usize, usize) = get_cabinet_spec();
+    // Calculate the area of the specified cabinet
+    let area: f64 = calculate_cabinet_area(cabinet_dimensions);
 }
 
 fn title() {
@@ -13,13 +17,18 @@ fn title() {
 fn calculate_cabinet_area(cabinet_dimensions: (usize, usize, usize)) -> f64 {
     let (height, width, depth) = cabinet_dimensions;
 
-    let gable: f64 = height as f64 * depth as f64;
-    let top_and_bottom: f64 = width as f64 * depth as f64;
-    let back: f64 = height as f64 * width as f64;
+    let gable: f64 = 2f64 * panel_area(height, depth);
+    let top_and_bottom: f64 = panel_area(width, depth);
+    let back: f64 = panel_area(height, width);
 
     let area: f64 = gable + gable + top_and_bottom + back;
 
     area
+}
+
+fn panel_area(a_cm: usize, b_cm: usize) -> f64 {
+    let panel_area: f64 = a_cm as f64 * b_cm as f64;
+    panel_area
 }
 
 fn get_cabinet_spec() -> (usize, usize, usize) {
