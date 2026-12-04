@@ -45,12 +45,14 @@ fn main() {
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
     // Calculate the cost of the board
     let board_cost: f64 = calculate_board_cost(&total_area);
+    // Calculate the cost for the handles
+    let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
 
 
     // Debug - print what I've got so far
     println!(
-        "Total area is {}, board cost is £{:.2}",
-        total_area, board_cost
+        "Total area is {}, board cost is £{:.2}, handle cost is £{:.2}",
+        total_area, board_cost, handle_cost
     );
 }
 
@@ -63,6 +65,10 @@ fn calculate_board_cost(total_area: &f64) -> f64 {
     let ex_vat: f64 = total_area * PRICE_PER_SQUARE_METER;
 
     ex_vat * VAT_RATE
+}
+
+fn calculate_handle_cost(cabinet_specification: &CabinetSpecification) -> f64 {
+    cabinet_specification.handle.cost * cabinet_specification.door_quantity as f64
 }
 
 fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
