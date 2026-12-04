@@ -55,21 +55,22 @@ fn main() {
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
     // Calculate the cost of the cabinet including board, handles and VAT
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
-
-
-    // Debug - print what I've got so far
-    println!(
-        "Total area is {:.2}",
-        total_area
-    );
-    println!("Subtotal: £{:.2}", cost_summary.sub_total);
-    println!("Vat amount: £{:.2}", cost_summary.vat_amount);
-    println!("Grand total: £{:.2}", cost_summary.grand_total);
+    // Print the output
+    print_output(&cabinet_specifications, &total_area, &cost_summary);
 }
 
 fn title() {
     println!("-- Cabinet Costing --");
     println!("Fill in the details the program asks for an receive a cabinet cost.");
+}
+
+fn print_output(cabinet: &CabinetSpecification, total_area: &f64, cost_summary: &CostSummary) {
+    println!("Cabinet specification - Height: {}, Width: {}, Depth: {}", cabinet.height, cabinet.width, cabinet.depth);
+    println!("Total area is {:.2}", total_area);
+    println!("---------------");
+    println!("Subtotal: £{:.2}", cost_summary.sub_total);
+    println!("Vat amount: £{:.2}", cost_summary.vat_amount);
+    println!("Grand total: £{:.2}", cost_summary.grand_total);
 }
 
 fn calculate_board_cost(total_area: &f64) -> f64 {
