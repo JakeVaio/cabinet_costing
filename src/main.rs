@@ -5,20 +5,22 @@ struct CabinetSpecification {
     width: usize,
     depth: usize,
     shelves: usize,
+    door_quantity: usize,
 }
 
 const PRICE_PER_SQUARE_METER: f64 = 47.50;
+const VAT_RATE: f64 = 0.20;
 
 fn main() {
     // Greet the user
     title();
     // Get the cabinet's dimensions
-    let cabinet_specifications: CabinetSpecification = get_cabinet_spec();
+    let cabinet_specifications: CabinetSpecification = get_cabinet_specification();
     // Calculate the area of the specified cabinet and door/s
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
     // Calculate the cost of the board
-    let cost:f64 = calculate_board_cost(total_area);
-    println!("Total area is {}, board cost is £{:.2}", total_area, cost);
+    let board_cost:f64 = calculate_board_cost(total_area);
+    println!("Total area is {}, board cost is £{:.2}", total_area, board_cost);
 }
 
 fn title() {
@@ -27,7 +29,8 @@ fn title() {
 }
 
 fn calculate_board_cost(area: f64) -> f64 {
-    area * PRICE_PER_SQUARE_METER
+    let ex_vat: f64 = area * PRICE_PER_SQUARE_METER;
+    add_vat(ex_vat)
 }
 
 fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
@@ -39,8 +42,7 @@ fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
 
 fn calculate_door_area(cabinet_specifications: &CabinetSpecification) -> f64 {
     let cabinet = cabinet_specifications;
-    let door_quantity: usize = get_whole_number_with_question("How many doors? (0, 1 or 2)", 0, 2, "Please enter a number from 0 to 2");
-    let width_deduction: usize = match door_quantity {
+    let width_deduction: usize = match cabinet.door_quantity {
         1 => 4,
         2 => 7,
         _ => return 0.0,
@@ -68,12 +70,17 @@ fn panel_area(a_mm: usize, b_mm: usize) -> f64 {
     a_m * b_m
 }
 
-fn get_cabinet_spec() -> CabinetSpecification {
+fn add_vat(amount: f64) -> f64 {
+    amount * VAT_RATE
+}
+
+fn get_cabinet_specification() -> CabinetSpecification {
     CabinetSpecification {
         height: get_whole_number_with_question("Cabinet Height:", 360, 2500, "Please enter a number between 360 and 2500"),
         width: get_whole_number_with_question("Cabinet Width:", 150, 1200, "Please enter a number between 150 and 1200"),
         depth: get_whole_number_with_question("Cabinet Depth:", 200, 750, "Please enter a number between 200 and 750"),
         shelves: get_whole_number_with_question("How many shelves?", 0, 5, "Please enter a number between 0 and 5"),
+        door_quantity: get_whole_number_with_question("How many doors? (0, 1 or 2)", 0, 2, "Please enter a number from 0 to 2"),
     }
 }
 
