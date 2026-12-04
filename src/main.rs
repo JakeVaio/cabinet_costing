@@ -6,9 +6,12 @@ struct CabinetSpecification {
     depth: usize,
     shelves: usize,
     door_quantity: usize,
+    handle: Handle,
 }
 
+#[derive(Clone, Copy)]
 struct Handle {
+    choice_index: usize,
     name: &'static str,
     cost: f64,
 }
@@ -17,14 +20,17 @@ const PRICE_PER_SQUARE_METER: f64 = 47.50;
 const VAT_RATE: f64 = 0.20;
 const HANDLE_CHOICES: [Handle; 3] = [
     Handle {
+        choice_index: 1,
         name: "Sabine",
         cost: 4.99,
     },
     Handle {
+        choice_index: 2,
         name: "Bow",
         cost: 6.99,
     },
     Handle {
+        choice_index: 3,
         name: "T-Bar",
         cost: 2.99,
     },
@@ -39,6 +45,9 @@ fn main() {
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
     // Calculate the cost of the board
     let board_cost: f64 = calculate_board_cost(&total_area);
+
+
+    // Debug - print what I've got so far
     println!(
         "Total area is {}, board cost is £{:.2}",
         total_area, board_cost
@@ -125,7 +134,17 @@ fn get_cabinet_specification() -> CabinetSpecification {
             2,
             "Please enter a number from 0 to 2",
         ),
+        handle: get_handle_choice(),
     }
+}
+
+fn get_handle_choice() -> Handle {
+    println!("Handle options:");
+    for handle in HANDLE_CHOICES {
+        println!("{}, {} - £{}", handle.choice_index, handle.name, handle.cost);
+    }
+    let handle_choice = get_whole_number_with_question("Which handle would you like?", 1, 3, "Please enter a number between 1 and 3");
+    HANDLE_CHOICES[handle_choice -1]
 }
 
 fn get_whole_number_with_question(
