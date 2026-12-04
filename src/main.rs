@@ -9,6 +9,12 @@ struct CabinetSpecification {
     handle: Option<Handle>,
 }
 
+struct CostSummary {
+    grand_total: f64,
+    sub_total: f64,
+    vat_amount: f64,
+}
+
 #[derive(Clone, Copy)]
 struct Handle {
     choice_index: usize,
@@ -47,6 +53,8 @@ fn main() {
     let board_cost: f64 = calculate_board_cost(&total_area);
     // Calculate the cost for the handles
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
+    // Calculate the cost of the cabinet including board, handles and VAT
+    let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
 
 
     // Debug - print what I've got so far
@@ -62,9 +70,19 @@ fn title() {
 }
 
 fn calculate_board_cost(total_area: &f64) -> f64 {
-    let ex_vat: f64 = total_area * PRICE_PER_SQUARE_METER;
+    total_area * PRICE_PER_SQUARE_METER
+}
 
-    ex_vat * VAT_RATE
+fn calculate_totals(board_cost: &f64, handle_cost: &f64) -> CostSummary {
+    let grand_total: f64 = board_cost + handle_cost * VAT_RATE;
+    let sub_total: f64 = board_cost + handle_cost;
+    let vat_amount: f64 = grand_total - sub_total;
+
+    CostSummary {
+        grand_total,
+        sub_total,
+        vat_amount,
+    }
 }
 
 fn calculate_handle_cost(cabinet_specification: &CabinetSpecification) -> f64 {
