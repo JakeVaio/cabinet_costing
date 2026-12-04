@@ -25,39 +25,32 @@ fn title() {
 fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
     let area: f64 = calculate_cabinet_area(cabinet_specifications);
     let door_area: f64 = calculate_door_area(cabinet_specifications);
-    let total_area: f64 = area + door_area;
-    total_area
+
+    area + door_area
 }
 
 fn calculate_door_area(cabinet_specifications: &CabinetSpecification) -> f64 {
     let cabinet = cabinet_specifications;
     let door_quantity: usize = get_whole_number_with_question("How many doors? (0, 1 or 2)", 0, 2, "Please enter a number from 0 to 2");
-    if door_quantity == 1 {
-        let door_height: usize = cabinet.height - 5;
-        let door_width: usize = cabinet.width - 4;
-        let door_area: f64 = panel_area(door_width, door_height);
-        door_area
-    } else if door_quantity == 2 {
-        let door_height: usize = cabinet.height - 5;
-        let door_width: usize = cabinet.width - 7;
-        let door_area: f64 = panel_area(door_width, door_height);
-        door_area
-    } else {
-        0.0
-    }
+    let width_deduction: usize = match door_quantity {
+        1 => 4,
+        2 => 7,
+        _ => return 0.0,
+    };
+    let door_height: usize = cabinet.height - 5;
+    let door_width: usize = cabinet.width - width_deduction;
+
+    panel_area(door_width, door_height)
 }
 
 fn calculate_cabinet_area(cabinet_specifications: &CabinetSpecification) -> f64 {
     let cabinet = cabinet_specifications;
-
     let gables: f64 = 2f64 * panel_area(cabinet.height, cabinet.width);
     let top_and_bottom: f64 = panel_area(cabinet.width, cabinet.depth);
     let back: f64 = panel_area(cabinet.height, cabinet.width);
     let shelves: f64 = cabinet.shelves as f64 * panel_area(cabinet.width, cabinet.depth);
 
-    let area: f64 = gables + top_and_bottom + back + shelves;
-
-    area
+    gables + top_and_bottom + back + shelves
 }
 
 fn panel_area(a_cm: usize, b_cm: usize) -> f64 {
