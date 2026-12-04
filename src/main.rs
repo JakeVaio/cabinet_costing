@@ -59,9 +59,12 @@ fn main() {
 
     // Debug - print what I've got so far
     println!(
-        "Total area is {}, board cost is £{:.2}, handle cost is £{:.2}",
-        total_area, board_cost, handle_cost
+        "Total area is {:.2}",
+        total_area
     );
+    println!("Subtotal: £{:.2}", cost_summary.sub_total);
+    println!("Vat amount: £{:.2}", cost_summary.vat_amount);
+    println!("Grand total: £{:.2}", cost_summary.grand_total);
 }
 
 fn title() {
@@ -74,9 +77,9 @@ fn calculate_board_cost(total_area: &f64) -> f64 {
 }
 
 fn calculate_totals(board_cost: &f64, handle_cost: &f64) -> CostSummary {
-    let grand_total: f64 = board_cost + handle_cost * VAT_RATE;
     let sub_total: f64 = board_cost + handle_cost;
-    let vat_amount: f64 = grand_total - sub_total;
+    let vat_amount: f64 = sub_total * VAT_RATE;
+    let grand_total: f64 = sub_total * (1.0 + VAT_RATE);
 
     CostSummary {
         grand_total,
