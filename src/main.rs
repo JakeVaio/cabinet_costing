@@ -7,6 +7,8 @@ struct CabinetSpecification {
     shelves: usize,
 }
 
+const PRICE_PER_SQUARE_METER: f64 = 47.50;
+
 fn main() {
     // Greet the user
     title();
@@ -14,12 +16,18 @@ fn main() {
     let cabinet_specifications: CabinetSpecification = get_cabinet_spec();
     // Calculate the area of the specified cabinet and door/s
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
-    println!("Total area is {}", total_area);
+    // Calculate the cost of the board
+    let cost:f64 = calculate_board_cost(total_area);
+    println!("Total area is {}, board cost is £{:.2}", total_area, cost);
 }
 
 fn title() {
     println!("-- Cabinet Costing --");
     println!("Fill in the details the program asks for an receive a cabinet cost.");
+}
+
+fn calculate_board_cost(area: f64) -> f64 {
+    area * PRICE_PER_SQUARE_METER
 }
 
 fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
@@ -45,19 +53,19 @@ fn calculate_door_area(cabinet_specifications: &CabinetSpecification) -> f64 {
 
 fn calculate_cabinet_area(cabinet_specifications: &CabinetSpecification) -> f64 {
     let cabinet = cabinet_specifications;
-    let gables: f64 = 2f64 * panel_area(cabinet.height, cabinet.width);
-    let top_and_bottom: f64 = panel_area(cabinet.width, cabinet.depth);
+    let gables: f64 = 2f64 * panel_area(cabinet.height, cabinet.depth);
+    let top_and_bottom: f64 = 2f64 * panel_area(cabinet.width, cabinet.depth);
     let back: f64 = panel_area(cabinet.height, cabinet.width);
     let shelves: f64 = cabinet.shelves as f64 * panel_area(cabinet.width, cabinet.depth);
 
     gables + top_and_bottom + back + shelves
 }
 
-fn panel_area(a_cm: usize, b_cm: usize) -> f64 {
-    let a_mm = a_cm as f64 / 1000.0;
-    let b_mm = b_cm as f64 / 1000.0;
+fn panel_area(a_mm: usize, b_mm: usize) -> f64 {
+    let a_m = a_mm as f64 / 1000.0;
+    let b_m = b_mm as f64 / 1000.0;
 
-    a_mm * b_mm
+    a_m * b_m
 }
 
 fn get_cabinet_spec() -> CabinetSpecification {
