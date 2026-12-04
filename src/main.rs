@@ -6,7 +6,7 @@ struct CabinetSpecification {
     depth: usize,
     shelves: usize,
     door_quantity: usize,
-    handle: Handle,
+    handle: Option<Handle>,
 }
 
 #[derive(Clone, Copy)]
@@ -68,7 +68,11 @@ fn calculate_board_cost(total_area: &f64) -> f64 {
 }
 
 fn calculate_handle_cost(cabinet_specification: &CabinetSpecification) -> f64 {
-    cabinet_specification.handle.cost * cabinet_specification.door_quantity as f64
+    if let Some(handle) = cabinet_specification.handle {
+        handle.cost * cabinet_specification.door_quantity as f64
+    } else {
+        0.0
+    }
 }
 
 fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
@@ -109,45 +113,52 @@ fn panel_area(a_mm: usize, b_mm: usize) -> f64 {
 }
 
 fn get_cabinet_specification() -> CabinetSpecification {
+    let height: usize = get_whole_number_with_question(
+        "Cabinet Height:",
+        360,
+        2500,
+        "Please enter a number between 360 and 2500");
+    let width: usize = get_whole_number_with_question(
+        "Cabinet Width:",
+        150,
+        1200,
+        "Please enter a number between 150 and 1200");
+    let depth: usize = get_whole_number_with_question(
+        "Cabinet Depth:",
+        200,
+        750,
+        "Please enter a number between 200 and 750");
+    let shelves: usize = get_whole_number_with_question(
+        "How many shelves?",
+        0,
+        5,
+        "Please enter a number between 0 and 5");
+    let door_quantity: usize = get_whole_number_with_question(
+        "How many doors? (0, 1 or 2)",
+        0,
+        2,
+        "Please enter a number from 0 to 2");
+
+    let handle = if door_quantity == 0 {
+        None
+    } else {
+        Some(get_handle_choice())
+    };
+
     CabinetSpecification {
-        height: get_whole_number_with_question(
-            "Cabinet Height:",
-            360,
-            2500,
-            "Please enter a number between 360 and 2500",
-        ),
-        width: get_whole_number_with_question(
-            "Cabinet Width:",
-            150,
-            1200,
-            "Please enter a number between 150 and 1200",
-        ),
-        depth: get_whole_number_with_question(
-            "Cabinet Depth:",
-            200,
-            750,
-            "Please enter a number between 200 and 750",
-        ),
-        shelves: get_whole_number_with_question(
-            "How many shelves?",
-            0,
-            5,
-            "Please enter a number between 0 and 5",
-        ),
-        door_quantity: get_whole_number_with_question(
-            "How many doors? (0, 1 or 2)",
-            0,
-            2,
-            "Please enter a number from 0 to 2",
-        ),
-        handle: get_handle_choice(),
+        height,
+        width,
+        depth,
+        shelves,
+        door_quantity,
+        handle,
     }
 }
 
 fn get_handle_choice() -> Handle {
     println!("Handle options:");
     for handle in HANDLE_CHOICES {
-        println!("{}, {} - £{}", handle.choice_index, handle.name, handle.cost);
+        println!("{}) {} - £{}", handle.choice_index, handle.name, handle.cost);
     }
     let handle_choice = get_whole_number_with_question("Which handle would you like?", 1, 3, "Please enter a number between 1 and 3");
     HANDLE_CHOICES[handle_choice -1]
