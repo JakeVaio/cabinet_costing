@@ -22,7 +22,7 @@ struct Handle {
     cost: f64,
 }
 
-const PRICE_PER_SQUARE_METER: f64 = 47.50;
+const PRICE_PER_SQUARE_METRE: f64 = 47.50;
 const VAT_RATE: f64 = 0.20;
 const HANDLE_CHOICES: [Handle; 3] = [
     Handle {
@@ -43,19 +43,12 @@ const HANDLE_CHOICES: [Handle; 3] = [
 ];
 
 fn main() {
-    // Greet the user
     title();
-    // Get the cabinet's dimensions
     let cabinet_specifications: CabinetSpecification = get_cabinet_specification();
-    // Calculate the area of the specified cabinet and door/s
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
-    // Calculate the cost of the board
     let board_cost: f64 = calculate_board_cost(&total_area);
-    // Calculate the cost for the handles
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
-    // Calculate the cost of the cabinet including board, handles and VAT
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
-    // Print the output
     print_output(&cabinet_specifications, &total_area, &cost_summary);
 }
 
@@ -64,8 +57,8 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
-fn print_output(cabinet: &CabinetSpecification, total_area: &f64, cost_summary: &CostSummary) {
-    println!("Cabinet specification - Height: {}, Width: {}, Depth: {}", cabinet.height, cabinet.width, cabinet.depth);
+fn print_output(cabinet_specification: &CabinetSpecification, total_area: &f64, cost_summary: &CostSummary) {
+    println!("Cabinet specification - Height: {}, Width: {}, Depth: {}", cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth);
     println!("Total area is {:.2}", total_area);
     println!("---------------");
     println!("Subtotal: £{:.2}", cost_summary.sub_total);
@@ -74,7 +67,7 @@ fn print_output(cabinet: &CabinetSpecification, total_area: &f64, cost_summary: 
 }
 
 fn calculate_board_cost(total_area: &f64) -> f64 {
-    total_area * PRICE_PER_SQUARE_METER
+    total_area * PRICE_PER_SQUARE_METRE
 }
 
 fn calculate_totals(board_cost: &f64, handle_cost: &f64) -> CostSummary {
@@ -97,28 +90,30 @@ fn calculate_handle_cost(cabinet_specification: &CabinetSpecification) -> f64 {
     }
 }
 
-fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let area: f64 = calculate_cabinet_area(cabinet_specifications);
-    let door_area: f64 = calculate_door_area(cabinet_specifications);
+fn calculate_total_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let area: f64 = calculate_cabinet_area(cabinet_specification);
+    let door_area: f64 = calculate_door_area(cabinet_specification);
 
     area + door_area
 }
 
-fn calculate_door_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let cabinet = cabinet_specifications;
+fn calculate_door_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let cabinet = cabinet_specification;
+    // Width deductions for doors are 2mm per left and right edge, plus 3mm center gap if there's two doors.
     let width_deduction: usize = match cabinet.door_quantity {
         1 => 4,
         2 => 7,
         _ => return 0.0,
     };
+    // Height deductions for doors are 2.5mm per top and bottom edge.
     let door_height: usize = cabinet.height - 5;
     let door_width: usize = cabinet.width - width_deduction;
 
     panel_area(door_width, door_height)
 }
 
-fn calculate_cabinet_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let cabinet = cabinet_specifications;
+fn calculate_cabinet_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let cabinet = cabinet_specification;
     let gables: f64 = 2f64 * panel_area(cabinet.height, cabinet.depth);
     let top_and_bottom: f64 = 2f64 * panel_area(cabinet.width, cabinet.depth);
     let back: f64 = panel_area(cabinet.height, cabinet.width);
