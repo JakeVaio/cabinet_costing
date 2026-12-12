@@ -1,11 +1,11 @@
 use std::io;
 
 struct CabinetSpecification {
-    height: usize,
-    width: usize,
-    depth: usize,
-    shelves: usize,
-    door_quantity: usize,
+    height: u32,
+    width: u32,
+    depth: u32,
+    shelves: u32,
+    door_quantity: u32,
     handle: Option<Handle>,
 }
 
@@ -22,7 +22,7 @@ struct Handle {
     cost: f64,
 }
 
-const PRICE_PER_SQUARE_METER: f64 = 47.50;
+const PRICE_PER_SQUARE_METRE: f64 = 47.50;
 const VAT_RATE: f64 = 0.20;
 const HANDLE_CHOICES: [Handle; 3] = [
     Handle {
@@ -43,19 +43,12 @@ const HANDLE_CHOICES: [Handle; 3] = [
 ];
 
 fn main() {
-    // Greet the user
     title();
-    // Get the cabinet's dimensions
     let cabinet_specifications: CabinetSpecification = get_cabinet_specification();
-    // Calculate the area of the specified cabinet and door/s
     let total_area: f64 = calculate_total_area(&cabinet_specifications);
-    // Calculate the cost of the board
-    let board_cost: f64 = calculate_board_cost(&total_area);
-    // Calculate the cost for the handles
+    let board_cost: f64 = calculate_board_cost(total_area);
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
-    // Calculate the cost of the cabinet including board, handles and VAT
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
-    // Print the output
     print_output(&cabinet_specifications, &total_area, &cost_summary);
 }
 
@@ -64,8 +57,15 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
-fn print_output(cabinet: &CabinetSpecification, total_area: &f64, cost_summary: &CostSummary) {
-    println!("Cabinet specification - Height: {}, Width: {}, Depth: {}", cabinet.height, cabinet.width, cabinet.depth);
+fn print_output(
+    cabinet_specification: &CabinetSpecification,
+    total_area: &f64,
+    cost_summary: &CostSummary,
+) {
+    println!(
+        "Cabinet specification - Height: {}, Width: {}, Depth: {}",
+        cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth
+    );
     println!("Total area is {:.2}", total_area);
     println!("---------------");
     println!("Subtotal: £{:.2}", cost_summary.sub_total);
@@ -73,8 +73,8 @@ fn print_output(cabinet: &CabinetSpecification, total_area: &f64, cost_summary: 
     println!("Grand total: £{:.2}", cost_summary.grand_total);
 }
 
-fn calculate_board_cost(total_area: &f64) -> f64 {
-    total_area * PRICE_PER_SQUARE_METER
+fn calculate_board_cost(total_area: f64) -> f64 {
+    total_area * PRICE_PER_SQUARE_METRE
 }
 
 fn calculate_totals(board_cost: &f64, handle_cost: &f64) -> CostSummary {
@@ -97,28 +97,30 @@ fn calculate_handle_cost(cabinet_specification: &CabinetSpecification) -> f64 {
     }
 }
 
-fn calculate_total_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let area: f64 = calculate_cabinet_area(cabinet_specifications);
-    let door_area: f64 = calculate_door_area(cabinet_specifications);
+fn calculate_total_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let area: f64 = calculate_cabinet_area(cabinet_specification);
+    let door_area: f64 = calculate_door_area(cabinet_specification);
 
     area + door_area
 }
 
-fn calculate_door_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let cabinet = cabinet_specifications;
-    let width_deduction: usize = match cabinet.door_quantity {
+fn calculate_door_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let cabinet = cabinet_specification;
+    // Width deductions for doors are 2mm per left and right edge, plus 3mm center gap if there's two doors.
+    let width_deduction: u32 = match cabinet.door_quantity {
         1 => 4,
         2 => 7,
         _ => return 0.0,
     };
-    let door_height: usize = cabinet.height - 5;
-    let door_width: usize = cabinet.width - width_deduction;
+    // Height deductions for doors are 2.5mm per top and bottom edge.
+    let door_height: u32 = cabinet.height - 5;
+    let door_width: u32 = cabinet.width - width_deduction;
 
     panel_area(door_width, door_height)
 }
 
-fn calculate_cabinet_area(cabinet_specifications: &CabinetSpecification) -> f64 {
-    let cabinet = cabinet_specifications;
+fn calculate_cabinet_area(cabinet_specification: &CabinetSpecification) -> f64 {
+    let cabinet = cabinet_specification;
     let gables: f64 = 2f64 * panel_area(cabinet.height, cabinet.depth);
     let top_and_bottom: f64 = 2f64 * panel_area(cabinet.width, cabinet.depth);
     let back: f64 = panel_area(cabinet.height, cabinet.width);
@@ -127,7 +129,7 @@ fn calculate_cabinet_area(cabinet_specifications: &CabinetSpecification) -> f64 
     gables + top_and_bottom + back + shelves
 }
 
-fn panel_area(a_mm: usize, b_mm: usize) -> f64 {
+fn panel_area(a_mm: u32, b_mm: u32) -> f64 {
     let a_m = a_mm as f64 / 1000.0;
     let b_m = b_mm as f64 / 1000.0;
 
@@ -135,31 +137,36 @@ fn panel_area(a_mm: usize, b_mm: usize) -> f64 {
 }
 
 fn get_cabinet_specification() -> CabinetSpecification {
-    let height: usize = get_whole_number_with_question(
+    let height: u32 = get_whole_number_with_question(
         "Cabinet Height:",
         360,
         2500,
-        "Please enter a number between 360 and 2500");
-    let width: usize = get_whole_number_with_question(
+        "Please enter a number between 360 and 2500",
+    );
+    let width: u32 = get_whole_number_with_question(
         "Cabinet Width:",
         150,
         1200,
-        "Please enter a number between 150 and 1200");
-    let depth: usize = get_whole_number_with_question(
+        "Please enter a number between 150 and 1200",
+    );
+    let depth: u32 = get_whole_number_with_question(
         "Cabinet Depth:",
         200,
         750,
-        "Please enter a number between 200 and 750");
-    let shelves: usize = get_whole_number_with_question(
+        "Please enter a number between 200 and 750",
+    );
+    let shelves: u32 = get_whole_number_with_question(
         "How many shelves?",
         0,
         5,
-        "Please enter a number between 0 and 5");
-    let door_quantity: usize = get_whole_number_with_question(
+        "Please enter a number between 0 and 5",
+    );
+    let door_quantity: u32 = get_whole_number_with_question(
         "How many doors? (0, 1 or 2)",
         0,
         2,
-        "Please enter a number from 0 to 2");
+        "Please enter a number from 0 to 2",
+    );
 
     let handle = if door_quantity == 0 {
         None
@@ -180,18 +187,26 @@ fn get_cabinet_specification() -> CabinetSpecification {
 fn get_handle_choice() -> Handle {
     println!("Handle options:");
     for handle in HANDLE_CHOICES {
-        println!("{}) {} - £{}", handle.choice_index, handle.name, handle.cost);
+        println!(
+            "{}) {} - £{}",
+            handle.choice_index, handle.name, handle.cost
+        );
     }
-    let handle_choice = get_whole_number_with_question("Which handle would you like?", 1, 3, "Please enter a number between 1 and 3");
-    HANDLE_CHOICES[handle_choice -1]
+    let handle_choice: u32 = get_whole_number_with_question(
+        "Which handle would you like?",
+        1,
+        3,
+        "Please enter a number between 1 and 3",
+    );
+    HANDLE_CHOICES[handle_choice as usize - 1]
 }
 
 fn get_whole_number_with_question(
     question: &str,
-    lower: usize,
-    upper: usize,
+    lower: u32,
+    upper: u32,
     error_message: &str,
-) -> usize {
+) -> u32 {
     loop {
         println!("{question}");
         let mut input: String = String::new();
