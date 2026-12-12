@@ -57,8 +57,15 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
-fn print_output(cabinet_specification: &CabinetSpecification, total_area: &f64, cost_summary: &CostSummary) {
-    println!("Cabinet specification - Height: {}, Width: {}, Depth: {}", cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth);
+fn print_output(
+    cabinet_specification: &CabinetSpecification,
+    total_area: &f64,
+    cost_summary: &CostSummary,
+) {
+    println!(
+        "Cabinet specification - Height: {}, Width: {}, Depth: {}",
+        cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth
+    );
     println!("Total area is {:.2}", total_area);
     println!("---------------");
     println!("Subtotal: £{:.2}", cost_summary.sub_total);
@@ -134,27 +141,32 @@ fn get_cabinet_specification() -> CabinetSpecification {
         "Cabinet Height:",
         360,
         2500,
-        "Please enter a number between 360 and 2500");
+        "Please enter a number between 360 and 2500",
+    );
     let width: u32 = get_whole_number_with_question(
         "Cabinet Width:",
         150,
         1200,
-        "Please enter a number between 150 and 1200");
+        "Please enter a number between 150 and 1200",
+    );
     let depth: u32 = get_whole_number_with_question(
         "Cabinet Depth:",
         200,
         750,
-        "Please enter a number between 200 and 750");
+        "Please enter a number between 200 and 750",
+    );
     let shelves: u32 = get_whole_number_with_question(
         "How many shelves?",
         0,
         5,
-        "Please enter a number between 0 and 5");
+        "Please enter a number between 0 and 5",
+    );
     let door_quantity: u32 = get_whole_number_with_question(
         "How many doors? (0, 1 or 2)",
         0,
         2,
-        "Please enter a number from 0 to 2");
+        "Please enter a number from 0 to 2",
+    );
 
     let handle = if door_quantity == 0 {
         None
@@ -175,9 +187,17 @@ fn get_cabinet_specification() -> CabinetSpecification {
 fn get_handle_choice() -> Handle {
     println!("Handle options:");
     for handle in HANDLE_CHOICES {
-        println!("{}) {} - £{}", handle.choice_index, handle.name, handle.cost);
+        println!(
+            "{}) {} - £{}",
+            handle.choice_index, handle.name, handle.cost
+        );
     }
-    let handle_choice: u32 = get_whole_number_with_question("Which handle would you like?", 1, 3, "Please enter a number between 1 and 3");
+    let handle_choice: u32 = get_whole_number_with_question(
+        "Which handle would you like?",
+        1,
+        3,
+        "Please enter a number between 1 and 3",
+    );
     HANDLE_CHOICES[handle_choice as usize - 1]
 }
 
