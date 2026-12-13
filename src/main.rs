@@ -77,6 +77,17 @@ fn print_output(
         "Cabinet specification - Height: {}, Width: {}, Depth: {}",
         cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth
     );
+    println!(
+        "Doors: {}, Shelves: {}",
+        cabinet_specification.door_quantity, cabinet_specification.shelves
+    );
+    match cabinet_specification.handle {
+        Some(handle) => println!(
+            "Handle: (x{}) {} (£{:.2})",
+            cabinet_specification.door_quantity, handle.name, handle.cost
+        ),
+        None => println!("Handle: None"),
+    }
     println!("Total area is {:.2}", total_area);
     println!("Big job? {}", big_job);
     println!("---------------");
