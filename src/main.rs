@@ -49,13 +49,8 @@ fn main() {
     let board_cost: f64 = calculate_board_cost(total_area);
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
-    let big_job: bool = calculate_big_job(&cost_summary);
-    print_output(
-        &cabinet_specifications,
-        &total_area,
-        &cost_summary,
-        &big_job,
-    );
+    let big_job: &str = calculate_big_job(&cost_summary);
+    print_output(&cabinet_specifications, &total_area, &cost_summary, big_job);
 }
 
 fn title() {
@@ -63,22 +58,39 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
-fn calculate_big_job(cost_summary: &CostSummary) -> bool {
-    cost_summary.grand_total > 100.0
+fn calculate_big_job(cost_summary: &CostSummary) -> &str {
+    if cost_summary.grand_total < 100.0 {
+        "Small job - send via courier"
+    } else if cost_summary.grand_total > 100.0 && cost_summary.grand_total < 200.0 {
+        "Big Job - Book a van"
+    } else {
+        "Really big job - Book a lorry"
+    }
 }
 
 fn print_output(
     cabinet_specification: &CabinetSpecification,
     total_area: &f64,
     cost_summary: &CostSummary,
-    big_job: &bool,
+    big_job: &str,
 ) {
     println!(
         "Cabinet specification - Height: {}, Width: {}, Depth: {}",
         cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth
     );
+    println!(
+        "Doors: {}, Shelves: {}",
+        cabinet_specification.door_quantity, cabinet_specification.shelves
+    );
+    match cabinet_specification.handle {
+        Some(handle) => println!(
+            "Handle: (x{}) {} (£{:.2})",
+            cabinet_specification.door_quantity, handle.name, handle.cost
+        ),
+        None => println!("Handle: None"),
+    }
     println!("Total area is {:.2}", total_area);
-    println!("Big job? {}", big_job);
+    println!("{}", big_job);
     println!("---------------");
     println!("Subtotal: £{:.2}", cost_summary.sub_total);
     println!("Vat amount: £{:.2}", cost_summary.vat_amount);
