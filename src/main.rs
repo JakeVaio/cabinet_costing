@@ -49,7 +49,8 @@ fn main() {
     let board_cost: f64 = calculate_board_cost(total_area);
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
-    print_output(&cabinet_specifications, &total_area, &cost_summary);
+    let big_job: bool = calculate_big_job(&cost_summary);
+    print_output(&cabinet_specifications, &total_area, &cost_summary, &big_job);
 }
 
 fn title() {
@@ -57,16 +58,26 @@ fn title() {
     println!("Fill in the details the program asks for an receive a cabinet cost.");
 }
 
+fn calculate_big_job(cost_summary: &CostSummary) -> bool {
+    if cost_summary.grand_total > 100.0 {
+        true
+    } else {
+        false
+    }
+}
+
 fn print_output(
     cabinet_specification: &CabinetSpecification,
     total_area: &f64,
     cost_summary: &CostSummary,
+    big_job: &bool,
 ) {
     println!(
         "Cabinet specification - Height: {}, Width: {}, Depth: {}",
         cabinet_specification.height, cabinet_specification.width, cabinet_specification.depth
     );
     println!("Total area is {:.2}", total_area);
+    println!("Big job? {}", big_job);
     println!("---------------");
     println!("Subtotal: £{:.2}", cost_summary.sub_total);
     println!("Vat amount: £{:.2}", cost_summary.vat_amount);
