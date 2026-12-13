@@ -59,11 +59,7 @@ fn title() {
 }
 
 fn calculate_big_job(cost_summary: &CostSummary) -> bool {
-    if cost_summary.grand_total > 100.0 {
-        true
-    } else {
-        false
-    }
+    cost_summary.grand_total > 100.0
 }
 
 fn print_output(
