@@ -50,7 +50,12 @@ fn main() {
     let handle_cost: f64 = calculate_handle_cost(&cabinet_specifications);
     let cost_summary: CostSummary = calculate_totals(&board_cost, &handle_cost);
     let big_job: bool = calculate_big_job(&cost_summary);
-    print_output(&cabinet_specifications, &total_area, &cost_summary, &big_job);
+    print_output(
+        &cabinet_specifications,
+        &total_area,
+        &cost_summary,
+        &big_job,
+    );
 }
 
 fn title() {
